@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HarmoC — Apprendre l'harmonica en Do</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="HarmoC" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='6' y='20' width='52' height='24' rx='5' fill='%23d97706'/%3E%3Crect x='8' y='24' width='48' height='16' rx='2' fill='%231e293b'/%3E%3Crect x='6' y='20' width='52' height='7' rx='3' fill='%23e2e8f0'/%3E%3Crect x='6' y='37' width='52' height='7' rx='3' fill='%2394a3b8'/%3E%3Cg fill='%23020617'%3E%3Crect x='11' y='28' width='3' height='8' rx='1'/%3E%3Crect x='15.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='20' y='28' width='3' height='8' rx='1'/%3E%3Crect x='24.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='29' y='28' width='3' height='8' rx='1'/%3E%3Crect x='33.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='38' y='28' width='3' height='8' rx='1'/%3E%3Crect x='42.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='47' y='28' width='3' height='8' rx='1'/%3E%3Crect x='51.5' y='28' width='2.5' height='8' rx='1'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='6' y='20' width='52' height='24' rx='5' fill='%23d97706'/%3E%3Crect x='8' y='24' width='48' height='16' rx='2' fill='%231e293b'/%3E%3Crect x='6' y='20' width='52' height='7' rx='3' fill='%23e2e8f0'/%3E%3Crect x='6' y='37' width='52' height='7' rx='3' fill='%2394a3b8'/%3E%3Cg fill='%23020617'%3E%3Crect x='11' y='28' width='3' height='8' rx='1'/%3E%3Crect x='15.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='20' y='28' width='3' height='8' rx='1'/%3E%3Crect x='24.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='29' y='28' width='3' height='8' rx='1'/%3E%3Crect x='33.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='38' y='28' width='3' height='8' rx='1'/%3E%3Crect x='42.5' y='28' width='3' height='8' rx='1'/%3E%3Crect x='47' y='28' width='3' height='8' rx='1'/%3E%3Crect x='51.5' y='28' width='2.5' height='8' rx='1'/%3E%3C/g%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: #2a3a5f;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blow: #38bdf8;
+      --blow-bg: rgba(56, 189, 248, 0.16);
+      --draw: #fb923c;
+      --draw-bg: rgba(251, 146, 60, 0.16);
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(180deg, #16223b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-svg {
+      width: 52px;
+      height: 36px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .now-playing-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .current-note-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 150px;
+    }
+
+    .current-note-badge .big {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .current-note-badge.is-blow {
+      border-color: var(--blow);
+      background: var(--blow-bg);
+    }
+
+    .current-note-badge.is-draw {
+      border-color: var(--draw);
+      background: var(--draw-bg);
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: #fbbf24; }
+    .btn-active { background: rgba(56, 189, 248, 0.2); border-color: var(--blow); color: var(--blow); }
+    .btn-loop-active { background: rgba(34, 197, 94, 0.2); border-color: var(--success); color: var(--success); }
+
+    .harmonica-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .harmonica-body {
+      min-width: 610px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 14%, #1e293b 16%, #0f172a 84%, #64748b 86%, #cbd5e1 100%);
+      border-radius: 14px;
+      padding: 16px 12px;
+      border: 2px solid #475569;
+      box-shadow: inset 0 2px 6px rgba(255,255,255,0.25), 0 8px 20px rgba(0,0,0,0.45);
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+
+    .hole-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .reed-btn {
+      width: 100%;
+      padding: 8px 2px;
+      border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.08s ease, box-shadow 0.12s ease;
+    }
+
+    .reed-btn.blow {
+      background: rgba(14, 165, 233, 0.2);
+      color: #bae6fd;
+    }
+
+    .reed-btn.draw {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fed7aa;
+    }
+
+    .reed-btn.blow.active {
+      background: var(--blow);
+      color: #082f49;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+      transform: scale(1.06);
+    }
+
+    .reed-btn.draw.active {
+      background: var(--draw);
+      color: #431407;
+      box-shadow: 0 0 14px rgba(251, 146, 60, 0.85);
+      transform: scale(1.06);
+    }
+
+    .hole-num {
+      width: 100%;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #f8fafc;
+      background: #020617;
+      border-radius: 5px;
+      padding: 5px 0;
+      border: 1px solid #334155;
+    }
+
+    .hole-note { font-size: 0.68rem; opacity: 0.9; font-weight: 700; }
+
+    .karaoke-box {
+      margin-top: 12px;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .karaoke-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-chip {
+      padding: 6px 9px;
+      border-radius: 7px;
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .tab-chip.blow { color: var(--blow); border-color: rgba(56,189,248,0.4); }
+    .tab-chip.draw { color: var(--draw); border-color: rgba(251,146,60,0.4); }
+    .tab-chip.active {
+      transform: scale(1.12);
+      color: #020617;
+    }
+    .tab-chip.blow.active { background: var(--blow); }
+    .tab-chip.draw.active { background: var(--draw); }
+
+    .tempo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .tempo-wrap input[type="range"] { width: 90px; accent-color: var(--accent); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 180px;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .song-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .song-card h3 { font-size: 0.98rem; margin-bottom: 2px; }
+    .song-meta { font-size: 0.76rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+    .badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+    }
+    .song-preview {
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: #090e1a;
+      padding: 6px 8px;
+      border-radius: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quiz-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+    .quiz-target {
+      font-size: 2.3rem;
+      font-weight: 900;
+      margin: 12px 0;
+    }
+    .quiz-feedback {
+      min-height: 24px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    th { background: var(--surface-2); color: var(--muted); font-size: 0.78rem; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 16px;
+    }
+    .modal h3 { margin-bottom: 10px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    .hint { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="logo-svg" viewBox="0 0 120 76" xmlns="http://www.w3.org/2000/svg" aria-label="Logo HarmoC">
+        <defs>
+          <linearGradient id="coverTop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="55%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+          <linearGradient id="coverBot" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="55%" stop-color="#475569"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="combGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#b45309"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <path d="M18 14 Q36 3 54 14" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+        <path d="M66 14 Q84 3 102 14" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+        <rect x="8" y="30" width="104" height="22" rx="4" fill="url(#combGrad)" stroke="#78350f" stroke-width="1.5"/>
+        <path d="M6 31 Q6 20 18 20 L102 20 Q114 20 114 31 Z" fill="url(#coverTop)" stroke="#334155" stroke-width="1.5"/>
+        <path d="M6 51 Q6 62 18 62 L102 62 Q114 62 114 51 Z" fill="url(#coverBot)" stroke="#1e293b" stroke-width="1.5"/>
+        <circle cx="15" cy="27" r="2.2" fill="#475569"/>
+        <circle cx="105" cy="27" r="2.2" fill="#475569"/>
+        <g fill="#020617">
+          <rect x="14" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="23.5" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="33" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="42.5" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="52" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="61.5" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="71" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="80.5" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="90" y="35" width="6.5" height="12" rx="1.5"/>
+          <rect x="99.5" y="35" width="6.5" height="12" rx="1.5"/>
+        </g>
+        <rect x="22" y="23" width="76" height="2.5" rx="1.2" fill="#ffffff" opacity="0.65"/>
+      </svg>
+      <div>
+        <h1>HarmoC</h1>
+        <p>Harmonica diatonique 10 trous en Do (C)</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btnOpenCustom">+ Ajouter une tab</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <div class="now-playing-bar">
+      <div class="current-note-badge" id="currentBadge">
+        <span class="big" id="currentSymbol">—</span>
+        <div>
+          <div style="font-size:0.82rem;font-weight:700;" id="currentNoteName">Prêt à jouer</div>
+          <div style="font-size:0.72rem;color:var(--muted);" id="currentAction">Cliquez un trou</div>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btnPlay">▶ Jouer</button>
+        <button class="btn" id="btnStop">■ Stop</button>
+        <button class="btn" id="btnLoop">🔁 Boucle</button>
+        <button class="btn" id="btnChord">🎵 Accord</button>
+        <div class="tempo-wrap">
+          <span>BPM</span>
+          <input type="range" id="tempoSlider" min="40" max="160" value="95" />
+          <strong id="tempoValue">95</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="harmonica-scroll">
+      <div class="harmonica-body" id="harmonicaGrid"></div>
+    </div>
+
+    <div class="karaoke-box">
+      <div class="karaoke-header">
+        <span><strong id="activeSongTitle">Aucune tablature chargée</strong></span>
+        <span style="color:var(--blow);">● + Souffler</span>
+        <span style="color:var(--draw);">● - Aspirer</span>
+      </div>
+      <div class="tab-strip" id="karaokeStrip"></div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="panel-tabs">🎶 Tablatures (18)</button>
+    <button class="tab-btn" data-tab="panel-iso">🎯 Isolation (1 trou)</button>
+    <button class="tab-btn" data-tab="panel-memo">📘 Mémo Do</button>
+  </nav>
+
+  <section class="card tab-panel active" id="panel-tabs">
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Rechercher un morceau ou un style..." />
+    </div>
+    <div class="pill-row" id="categoryPills"></div>
+    <div class="song-grid" id="songGrid"></div>
+  </section>
+
+  <section class="card tab-panel" id="panel-iso">
+    <div class="controls-row" style="justify-content:center;margin-bottom:10px;">
+      <button class="btn btn-active" id="isoModeAll">Tous (1 à 10)</button>
+      <button class="btn" id="isoMode14">Focus Trous 1 & 4</button>
+      <button class="btn" id="isoModeEar">À l'oreille (Soufflé / Aspiré)</button>
+    </div>
+    <div class="quiz-box">
+      <div style="font-size:0.85rem;color:var(--muted);" id="isoInstruction">Jouez la note demandée sur l'harmonica ci-dessus :</div>
+      <div class="quiz-target" id="isoTarget">+4</div>
+      <div class="controls-row" style="justify-content:center;">
+        <button class="btn btn-primary" id="isoPlaySound">🔊 Écouter</button>
+        <button class="btn" id="isoNext">Suivant →</button>
+      </div>
+      <div class="controls-row" id="earButtons" style="justify-content:center;margin-top:12px;display:none;">
+        <button class="btn" id="btnGuessBlow" style="border-color:var(--blow);color:var(--blow);">Soufflé (+)</button>
+        <button class="btn" id="btnGuessDraw" style="border-color:var(--draw);color:var(--draw);">Aspiré (-)</button>
+      </div>
+      <div class="quiz-feedback" id="isoFeedback"></div>
+      <div style="font-size:0.8rem;color:var(--muted);margin-top:8px;">Score : <strong id="isoScore">0</strong> / <strong id="isoTotal">0</strong></div>
+    </div>
+  </section>
+
+  <section class="card tab-panel" id="panel-memo">
+    <h3 style="margin-bottom:10px;">Tableau des notes — Harmonica en Do (C)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Trou</th>
+          <th>Soufflé (+)</th>
+          <th>Fréquence</th>
+          <th>Aspiré (-)</th>
+          <th>Fréquence</th>
+        </tr>
+      </thead>
+      <tbody id="memoBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="customModal">
+  <div class="modal">
+    <h3>Ajouter une tablature personnalisée</h3>
+    <div class="form-group">
+      <label for="customTitle">Titre du morceau</label>
+      <input type="text" id="customTitle" placeholder="Ex: Mon riff blues" />
+    </div>
+    <div class="form-group">
+      <label for="customCategory">Catégorie</label>
+      <select id="customCategory">
+        <option value="Débutant">Débutant</option>
+        <option value="Blues/Riffs">Blues/Riffs</option>
+        <option value="Classiques">Classiques</option>
+        <option value="Rock/Pop">Rock/Pop</option>
+        <option value="Français & Noël">Français & Noël</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="customNotes">Notes (séparées par des espaces)</label>
+      <textarea id="customNotes" rows="3" placeholder="Ex: +4 -4 +5 -5 +6 -6 -7 +7"></textarea>
+      <div class="hint">Format : <strong>+4</strong> (souffler trou 4), <strong>-4</strong> (aspirer trou 4).</div>
+    </div>
+    <div class="controls-row" style="justify-content:flex-end;margin-top:12px;">
+      <button class="btn" id="btnCancelCustom">Annuler</button>
+      <button class="btn btn-primary" id="btnSaveCustom">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const HARMONICA_HOLES = [
+    { hole: 1, blowNote: "C4 (Do)", blowFreq: 261.63, drawNote: "D4 (Ré)", drawFreq: 293.66 },
+    { hole: 2, blowNote: "E4 (Mi)", blowFreq: 329.63, drawNote: "G4 (Sol)", drawFreq: 392.00 },
+    { hole: 3, blowNote: "G4 (Sol)", blowFreq: 392.00, drawNote: "B4 (Si)", drawFreq: 493.88 },
+    { hole: 4, blowNote: "C5 (Do)", blowFreq: 523.25, drawNote: "D5 (Ré)", drawFreq: 587.33 },
+    { hole: 5, blowNote: "E5 (Mi)", blowFreq: 659.25, drawNote: "F5 (Fa)", drawFreq: 698.46 },
+    { hole: 6, blowNote: "G5 (Sol)", blowFreq: 783.99, drawNote: "A5 (La)", drawFreq: 880.00 },
+    { hole: 7, blowNote: "C6 (Do)", blowFreq: 1046.50, drawNote: "B5 (Si)", drawFreq: 987.77 },
+    { hole: 8, blowNote: "E6 (Mi)", blowFreq: 1318.51, drawNote: "D6 (Ré)", drawFreq: 1174.66 },
+    { hole: 9, blowNote: "G6 (Sol)", blowFreq: 1567.98, drawNote: "F6 (Fa)", drawFreq: 1396.91 },
+    { hole: 10, blowNote: "C7 (Do)", blowFreq: 2093.00, drawNote: "A6 (La)", drawFreq: 1760.00 }
+  ];
+
+  const DEFAULT_SONGS = [
+    { id: "gamme", title: "Gamme de Do majeur", category: "Débutant", level: "Facile", bpm: 90, notes: "+4 -4 +5 -5 +6 -6 -7 +7 -7 -6 +6 -5 +5 -4 +4" },
+    { id: "auclair", title: "Au clair de la lune", category: "Français & Noël", level: "Facile", bpm: 95, notes: "+4 +4 +4 -4 +5 -4 +4 +5 -4 -4 +4 +4 +4 +4 -4 +5 -4 +4 +5 -4 -4 +4" },
+    { id: "frere", title: "Frère Jacques", category: "Français & Noël", level: "Facile", bpm: 105, notes: "+4 -4 +5 +4 +4 -4 +5 +4 +5 -5 +6 +5 -5 +6 +6 -6 +6 -5 +5 +4 +6 -6 +6 -5 +5 +4 +4 -2 +4 +4 -2 +4" },
+    { id: "ode", title: "Ode à la joie", category: "Classiques", level: "Facile", bpm: 108, notes: "+5 +5 -5 +6 +6 -5 +5 -4 +4 +4 -4 +5 +5 -4 -4 +5 +5 -5 +6 +6 -5 +5 -4 +4 +4 -4 +5 -4 +4 +4" },
+    { id: "saints", title: "When the Saints Go Marching In", category: "Classiques", level: "Facile", bpm: 112, notes: "+4 +5 -5 +6 +4 +5 -5 +6 +4 +5 -5 +6 +5 +4 +5 -4 +5 +5 -4 +4 +4 +5 +6 +6 -5 +5 -5 +6 +5 +4 -4 +4" },
+    { id: "ohsusanna", title: "Oh! Susanna", category: "Classiques", level: "Moyen", bpm: 115, notes: "+4 -4 +5 +6 +6 -6 +6 +5 +4 -4 +5 +5 -4 +4 -4 +4 -4 +5 +6 +6 -6 +6 +5 +4 -4 +5 +5 -4 -4 +4" },
+    { id: "blues1", title: "Riff Blues classique en Sol", category: "Blues/Riffs", level: "Moyen", bpm: 92, notes: "-2 -3 -4 -4 +5 -4 -3 -2 -2 -3 -4 +5 -4 -2" },
+    { id: "train", title: "Le train blues (Rythmique)", category: "Blues/Riffs", level: "Facile", bpm: 120, notes: "-1 -2 +1 +2 -1 -2 +1 +2 -1 -2 -3 -2 -1 -2 +1 +2" },
+    { id: "boogie", title: "Boogie Woogie 1-4", category: "Blues/Riffs", level: "Facile", bpm: 110, notes: "+1 +1 -1 -1 +4 +4 -4 -4 +1 -1 +4 -4 +1 +4" },
+    { id: "pianoman", title: "Intro Piano Man (style)", category: "Rock/Pop", level: "Moyen", bpm: 98, notes: "+5 +5 +5 -4 +4 +4 -4 +5 +4 +5 -5 +6 -6 +6 -5 +5" },
+    { id: "love", title: "Love Me Do (Beatles vibe)", category: "Rock/Pop", level: "Moyen", bpm: 118, notes: "+4 +4 -4 +5 -4 +4 +4 +4 -4 +5 -4 +4 +6 -5 +5 -4 +4" },
+    { id: "jingle", title: "Vive le vent (Jingle Bells)", category: "Français & Noël", level: "Facile", bpm: 115, notes: "+5 +5 +5 +5 +5 +5 +5 +6 +4 -4 +5 -5 -5 -5 -5 -5 +5 +5 +5 +5 -4 -4 +5 -4 +6" },
+    { id: "douce", title: "Douce nuit", category: "Français & Noël", level: "Moyen", bpm: 78, notes: "+6 -6 +6 +5 +6 -6 +6 +5 -7 -7 +7 +7 -6 -6 +6 +5 -5 +6 +5" },
+    { id: "anniv", title: "Joyeux anniversaire", category: "Français & Noël", level: "Facile", bpm: 100, notes: "+4 +4 -4 +4 +6 -5 +4 +4 -4 +4 -6 +6 +4 +4 +7 +6 -5 -5 -4 -6 -6 +6 +5 +6 -5" },
+    { id: "mary", title: "Mary Had a Little Lamb", category: "Débutant", level: "Facile", bpm: 102, notes: "+5 -4 +4 -4 +5 +5 +5 -4 -4 -4 +5 +6 +6 +5 -4 +4 -4 +5 +5 +5 +5 -4 -4 +5 -4 +4" },
+    { id: "twinkle", title: "Ah ! vous dirai-je, maman", category: "Débutant", level: "Facile", bpm: 100, notes: "+4 +4 +6 +6 -6 -6 +6 -5 -5 +5 +5 -4 -4 +4 +6 +6 -5 -5 +5 +5 -4" },
+    { id: "amazing", title: "Amazing Grace", category: "Classiques", level: "Moyen", bpm: 80, notes: "+4 +5 +6 +5 +6 -5 +5 -4 +4 +4 +5 +6 +5 +6 -6 +7" },
+    { id: "rockriff", title: "Riff Rock énergique", category: "Rock/Pop", level: "Moyen", bpm: 122, notes: "-4 -4 +5 -4 -3 -2 -4 -4 +5 +6 -5 +5 -4" }
+  ];
+
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, duration = 0.32) {
+    const ctx = getAudioCtx();
+    const now = ctx.currentTime;
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+
+    osc1.type = "sawtooth";
+    osc1.frequency.setValueAtTime(freq, now);
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(freq * 1.002, now);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(Math.min(freq * 3.8, 3200), now);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.14, now + duration * 0.65);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    osc1.connect(filter);
+    osc2.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + duration + 0.03);
+    osc2.stop(now + duration + 0.03);
+  }
+
+  let customSongs = JSON.parse(localStorage.getItem("harmoc_custom_songs") || "[]");
+  let activeCategory = "Toutes";
+  let chordMode = false;
+  let loopMode = false;
+  let activeSong = null;
+  let activeTokens = [];
+  let playIndex = 0;
+  let playTimer = null;
+
+  const harmonicaGrid = document.getElementById("harmonicaGrid");
+  const memoBody = document.getElementById("memoBody");
+
+  function renderHarmonica() {
+    harmonicaGrid.innerHTML = "";
+    memoBody.innerHTML = "";
+    HARMONICA_HOLES.forEach(h => {
+      const col = document.createElement("div");
+      col.className = "hole-col";
+
+      const blowBtn = document.createElement("button");
+      blowBtn.className = "reed-btn blow";
+      blowBtn.dataset.token = `+${h.hole}`;
+      blowBtn.innerHTML = `<span>+${h.hole}</span><span class="hole-note">${h.blowNote.split(" ")[0]}</span>`;
+      blowBtn.addEventListener("click", () => triggerHole(h.hole, "blow"));
+
+      const num = document.createElement("div");
+      num.className = "hole-num";
+      num.textContent = h.hole;
+
+      const drawBtn = document.createElement("button");
+      drawBtn.className = "reed-btn draw";
+      drawBtn.dataset.token = `-${h.hole}`;
+      drawBtn.innerHTML = `<span>-${h.hole}</span><span class="hole-note">${h.drawNote.split(" ")[0]}</span>`;
+      drawBtn.addEventListener("click", () => triggerHole(h.hole, "draw"));
+
+      col.appendChild(blowBtn);
+      col.appendChild(num);
+      col.appendChild(drawBtn);
+      harmonicaGrid.appendChild(col);
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${h.hole}</strong></td>
+        <td style="color:var(--blow);font-weight:700;">+${h.hole} — ${h.blowNote}</td>
+        <td>${h.blowFreq.toFixed(1)} Hz</td>
+        <td style="color:var(--draw);font-weight:700;">-${h.hole} — ${h.drawNote}</td>
+        <td>${h.drawFreq.toFixed(1)} Hz</td>
+      `;
+      memoBody.appendChild(tr);
+    });
+  }
+
+  function highlightToken(token, duration = 300) {
+    document.querySelectorAll(".reed-btn").forEach(b => b.classList.remove("active"));
+    const target = document.querySelector(`.reed-btn[data-token="${token}"]`);
+    if (target) {
+      target.classList.add("active");
+      setTimeout(() => target.classList.remove("active"), duration);
+    }
+  }
+
+  function updateBadge(holeObj, dir) {
+    const badge = document.getElementById("currentBadge");
+    const sym = document.getElementById("currentSymbol");
+    const name = document.getElementById("currentNoteName");
+    const act = document.getElementById("currentAction");
+    badge.classList.remove("is-blow", "is-draw");
+    if (dir === "blow") {
+      badge.classList.add("is-blow");
+      sym.textContent = `+${holeObj.hole}`;
+      name.textContent = holeObj.blowNote;
+      act.textContent = "Soufflez doucement";
+    } else {
+      badge.classList.add("is-draw");
+      sym.textContent = `-${holeObj.hole}`;
+      name.textContent = holeObj.drawNote;
+      act.textContent = "Aspirez doucement";
+    }
+  }
+
+  function triggerHole(holeNum, dir, duration = 0.32, checkIso = true) {
+    const h = HARMONICA_HOLES.find(x => x.hole === holeNum);
+    if (!h) return;
+    const token = dir === "blow" ? `+${holeNum}` : `-${holeNum}`;
+    updateBadge(h, dir);
+    highlightToken(token, duration * 1000);
+
+    if (chordMode) {
+      const neighbors = [holeNum - 1, holeNum, holeNum + 1].filter(n => n >= 1 && n <= 10);
+      neighbors.forEach(n => {
+        const nh = HARMONICA_HOLES.find(x => x.hole === n);
+        playTone(dir === "blow" ? nh.blowFreq : nh.drawFreq, duration);
+      });
+    } else {
+      playTone(dir === "blow" ? h.blowFreq : h.drawFreq, duration);
+    }
+
+    if (checkIso && document.getElementById("panel-iso").classList.contains("active") && !isoEarMode) {
+      checkIsolationAnswer(token);
+    }
+  }
+
+  function getAllSongs() {
+    return [...customSongs, ...DEFAULT_SONGS];
+  }
+
+  function renderCategories() {
+    const cats = ["Toutes", "Débutant", "Classiques", "Blues/Riffs", "Rock/Pop", "Français & Noël"];
+    const row = document.getElementById("categoryPills");
+    row.innerHTML = "";
+    cats.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = `pill ${cat === activeCategory ? "active" : ""}`;
+      btn.textContent = cat;
+      btn.addEventListener("click", () => {
+        activeCategory = cat;
+        renderCategories();
+        renderSongs();
+      });
+      row.appendChild(btn);
+    });
+  }
+
+  function renderSongs() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    const grid = document.getElementById("songGrid");
+    grid.innerHTML = "";
+
+    const filtered = getAllSongs().filter(s => {
+      const matchCat = activeCategory === "Toutes" || s.category === activeCategory;
+      const matchQ = !query || s.title.toLowerCase().includes(query) || s.category.toLowerCase().includes(query);
+      return matchCat && matchQ;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Aucune tablature trouvée.</p>`;
+      return;
+    }
+
+    filtered.forEach(song => {
+      const card = document.createElement("div");
+      card.className = "song-card";
+      card.innerHTML = `
+        <div>
+          <h3>${song.title}</h3>
+          <div class="song-meta">
+            <span class="badge">${song.category}</span>
+            <span>${song.level || "Perso"}</span>
+            <span>${song.bpm || 95} BPM</span>
+          </div>
+        </div>
+        <div class="song-preview">${song.notes}</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" style="flex:1;justify-content:center;">▶ Charger & Jouer</button>
+        </div>
+      `;
+      card.querySelector("button").addEventListener("click", () => {
+        loadSong(song, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function parseNotes(str) {
+    return str.trim().split(/\s+/).filter(t => /^[+-](10|[1-9])$/.test(t));
+  }
+
+  function loadSong(song, autoPlay = false) {
+    stopKaraoke();
+    activeSong = song;
+    activeTokens = parseNotes(song.notes);
+    playIndex = 0;
+    document.getElementById("activeSongTitle").textContent = song.title;
+    if (song.bpm) {
+      document.getElementById("tempoSlider").value = song.bpm;
+      document.getElementById("tempoValue").textContent = song.bpm;
+    }
+    renderKaraokeStrip();
+    if (autoPlay && activeTokens.length) startKaraoke();
+  }
+
+  function renderKaraokeStrip() {
+    const strip = document.getElementById("karaokeStrip");
+    strip.innerHTML = "";
+    activeTokens.forEach((tok, idx) => {
+      const chip = document.createElement("button");
+      const dir = tok.startsWith("+") ? "blow" : "draw";
+      chip.className = `tab-chip ${dir} ${idx === playIndex ? "active" : ""}`;
+      chip.textContent = tok;
+      chip.addEventListener("click", () => {
+        playIndex = idx;
+        renderKaraokeStrip();
+        triggerHole(parseInt(tok.slice(1), 10), dir, 0.35, false);
+      });
+      strip.appendChild(chip);
+    });
+  }
+
+  function startKaraoke() {
+    if (!activeTokens.length) return;
+    stopKaraoke();
+    const bpm = parseInt(document.getElementById("tempoSlider").value, 10) || 95;
+    const stepMs = Math.round(60000 / bpm);
+
+    const step = () => {
+      if (playIndex >= activeTokens.length) {
+        if (loopMode) {
+          playIndex = 0;
+        } else {
+          stopKaraoke();
+          return;
+        }
+      }
+      const tok = activeTokens[playIndex];
+      const dir = tok.startsWith("+") ? "blow" : "draw";
+      const hole = parseInt(tok.slice(1), 10);
+      renderKaraokeStrip();
+      triggerHole(hole, dir, Math.min(0.42, stepMs / 1000 * 0.9), false);
+      playIndex++;
+      playTimer = setTimeout(step, stepMs);
+    };
+    step();
+    document.getElementById("btnPlay").textContent = "⏸ Pause";
+  }
+
+  function stopKaraoke() {
+    if (playTimer) clearTimeout(playTimer);
+    playTimer = null;
+    document.getElementById("btnPlay").textContent = "▶ Jouer";
+  }
+
+  document.getElementById("btnPlay").addEventListener("click", () => {
+    if (playTimer) stopKaraoke();
+    else {
+      if (!activeTokens.length) loadSong(DEFAULT_SONGS[0], false);
+      startKaraoke();
+    }
+  });
+  document.getElementById("btnStop").addEventListener("click", () => {
+    stopKaraoke();
+    playIndex = 0;
+    renderKaraokeStrip();
+  });
+  document.getElementById("btnLoop").addEventListener("click", e => {
+    loopMode = !loopMode;
+    e.currentTarget.classList.toggle("btn-loop-active", loopMode);
+  });
+  document.getElementById("btnChord").addEventListener("click", e => {
+    chordMode = !chordMode;
+    e.currentTarget.classList.toggle("btn-active", chordMode);
+  });
+  document.getElementById("tempoSlider").addEventListener("input", e => {
+    document.getElementById("tempoValue").textContent = e.target.value;
+  });
+  document.getElementById("searchInput").addEventListener("input", renderSongs);
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  let isoPool = [1,2,3,4,5,6,7,8,9,10];
+  let isoEarMode = false;
+  let isoCurrent = { hole: 4, dir: "blow", token: "+4" };
+  let isoScore = 0;
+  let isoTotal = 0;
+
+  function nextIso() {
+    const hole = isoPool[Math.floor(Math.random() * isoPool.length)];
+    const dir = Math.random() < 0.5 ? "blow" : "draw";
+    isoCurrent = { hole, dir, token: (dir === "blow" ? "+" : "-") + hole };
+    document.getElementById("isoFeedback").textContent = "";
+    if (isoEarMode) {
+      document.getElementById("isoTarget").textContent = "❓";
+      document.getElementById("isoInstruction").textContent = "Écoutez et devinez si la note est soufflée (+) ou aspirée (-)";
+      document.getElementById("earButtons").style.display = "flex";
+    } else {
+      document.getElementById("isoTarget").textContent = isoCurrent.token;
+      document.getElementById("isoTarget").style.color = dir === "blow" ? "var(--blow)" : "var(--draw)";
+      document.getElementById("isoInstruction").textContent = "Jouez ce trou sur l'harmonica ci-dessus :";
+      document.getElementById("earButtons").style.display = "none";
+    }
+  }
+
+  function checkIsolationAnswer(tok) {
+    isoTotal++;
+    const fb = document.getElementById("isoFeedback");
+    if (tok === isoCurrent.token) {
+      isoScore++;
+      fb.textContent = `Bravo ! C'était bien ${isoCurrent.token}`;
+      fb.style.color = "var(--success)";
+    } else {
+      fb.textContent = `Raté (${tok}). Attendu : ${isoCurrent.token}`;
+      fb.style.color = "var(--danger)";
+    }
+    document.getElementById("isoScore").textContent = isoScore;
+    document.getElementById("isoTotal").textContent = isoTotal;
+  }
+
+  function checkEar(dir) {
+    isoTotal++;
+    const fb = document.getElementById("isoFeedback");
+    if (dir === isoCurrent.dir) {
+      isoScore++;
+      fb.textContent = `Exact ! C'était ${isoCurrent.token}`;
+      fb.style.color = "var(--success)";
+    } else {
+      fb.textContent = `Non, c'était ${isoCurrent.token}`;
+      fb.style.color = "var(--danger)";
+    }
+    document.getElementById("isoTarget").textContent = isoCurrent.token;
+    document.getElementById("isoScore").textContent = isoScore;
+    document.getElementById("isoTotal").textContent = isoTotal;
+  }
+
+  document.getElementById("isoModeAll").addEventListener("click", e => {
+    isoPool = [1,2,3,4,5,6,7,8,9,10]; isoEarMode = false;
+    document.querySelectorAll("#panel-iso .controls-row .btn").forEach(b => b.classList.remove("btn-active"));
+    e.currentTarget.classList.add("btn-active");
+    nextIso();
+  });
+  document.getElementById("isoMode14").addEventListener("click", e => {
+    isoPool = [1,4]; isoEarMode = false;
+    document.querySelectorAll("#panel-iso .controls-row .btn").forEach(b => b.classList.remove("btn-active"));
+    e.currentTarget.classList.add("btn-active");
+    nextIso();
+  });
+  document.getElementById("isoModeEar").addEventListener("click", e => {
+    isoPool = [1,2,3,4,5,6]; isoEarMode = true;
+    document.querySelectorAll("#panel-iso .controls-row .btn").forEach(b => b.classList.remove("btn-active"));
+    e.currentTarget.classList.add("btn-active");
+    nextIso();
+  });
+  document.getElementById("isoPlaySound").addEventListener("click", () => {
+    const h = HARMONICA_HOLES.find(x => x.hole === isoCurrent.hole);
+    playTone(isoCurrent.dir === "blow" ? h.blowFreq : h.drawFreq, 0.45);
+  });
+  document.getElementById("isoNext").addEventListener("click", nextIso);
+  document.getElementById("btnGuessBlow").addEventListener("click", () => checkEar("blow"));
+  document.getElementById("btnGuessDraw").addEventListener("click", () => checkEar("draw"));
+
+  const modal = document.getElementById("customModal");
+  document.getElementById("btnOpenCustom").addEventListener("click", () => modal.classList.add("open"));
+  document.getElementById("btnCancelCustom").addEventListener("click", () => modal.classList.remove("open"));
+  document.getElementById("btnSaveCustom").addEventListener("click", () => {
+    const title = document.getElementById("customTitle").value.trim();
+    const category = document.getElementById("customCategory").value;
+    const notes = document.getElementById("customNotes").value.trim();
+    if (!title || !parseNotes(notes).length) {
+      alert("Veuillez saisir un titre et au moins une note valide (ex: +4 -4 +5).");
+      return;
+    }
+    const newSong = { id: "custom_" + Date.now(), title, category, level: "Perso", bpm: 95, notes };
+    customSongs.unshift(newSong);
+    localStorage.setItem("harmoc_custom_songs", JSON.stringify(customSongs));
+    modal.classList.remove("open");
+    document.getElementById("customTitle").value = "";
+    document.getElementById("customNotes").value = "";
+    renderSongs();
+    loadSong(newSong, false);
+  });
+
+  renderHarmonica();
+  renderCategories();
+  renderSongs();
+  loadSong(DEFAULT_SONGS[0], false);
+  nextIso();
+});
+</script>
+</body>
+</html>
